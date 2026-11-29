@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <p class="muted">To delete a lobby, you will need the removal code that you were provided</p>
+  <p> Keep the removal code for your lobby so you can remove it. </p>
   <title>Catto Lobby Finder</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -17,10 +17,17 @@
 
     <section class="card">
       <h2>Submit a lobby</h2>
+
       <form id="lobbyForm">
+
         <label>Lobby code
           <input id="code" maxlength="32" required placeholder="ABC123">
         </label>
+
+        <label>Owner Name
+          <input id="ownerName" maxlength="32" required placeholder="Your name">
+        </label>
+
         <label>Region
           <select id="region">
             <option>Australia</option>
@@ -31,12 +38,25 @@
             <option>Other</option>
           </select>
         </label>
+
         <label>Players
           <input id="players" type="number" min="1" max="99" value="1" required>
         </label>
+
+        <label>Note
+          <textarea
+            id="note"
+            maxlength="300"
+            rows="3"
+            placeholder="Optional message about your lobby"
+          ></textarea>
+        </label>
+
         <button type="submit">Submit Lobby</button>
       </form>
+
       <p id="submitMessage" class="message"></p>
+
       <div id="removalBox" class="removal hidden">
         <strong>Save this removal code:</strong>
         <code id="removalCode"></code>
@@ -49,7 +69,10 @@
         <h2>Active lobbies</h2>
         <button id="refresh" type="button">Refresh</button>
       </div>
-      <div id="lobbies"><p class="muted">Loading...</p></div>
+
+      <div id="lobbies">
+        <p class="muted">Loading...</p>
+      </div>
     </section>
   </main>
 </body>
